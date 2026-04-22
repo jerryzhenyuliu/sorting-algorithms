@@ -1,30 +1,34 @@
 # Sorting Algorithms
 
-Implementations of six classical sorting algorithms in pure Python, with the
-same interface so I can compare them easily:
+Six classical sorting algorithms in pure Python, with the same interface:
 
     sort(arr) -> (sorted_list, comparisons_made)
 
-## What's in so far
+## What's inside now
 
-| algorithm       | file          |
-|-----------------|---------------|
-| bubble sort     | `sorts.py`    |
-| insertion sort  | `sorts.py`    |
-| merge sort      | `sorts.py`    |
-| quicksort (random pivot) | `sorts.py` |
-| quicksort (3-way)        | `sorts.py` |
-| counting sort   | `sorts.py`    |
+- **sorts.py** — the six algorithms
+- **data.py** — six input distributions (random, sorted, reversed, almost-sorted, duplicates, block-sorted)
+- **correctness.py** — sanity check all sorts match Python's built-in `sorted()`
+- **stability.py** — checks which sorts preserve the original order of equal keys
+- **experiment.py** — measures time (median of 7 runs) and comparison counts, saves to `results/times.csv`
+- **plot_results.py** — charts from that CSV
 
-And six input distributions in `data.py`:
-random uniform, already sorted, reverse sorted, almost sorted,
-many duplicates, block sorted.
+## Headlines from the first experiment
 
-Sanity check: `python correctness.py` — confirms all six produce the same
-output as Python's built-in `sorted()` across every distribution.
+At `n = 10,000` on uniform random input:
+
+| algorithm | time     |
+|-----------|----------|
+| bubble    | ~10,840 ms |
+| insertion |  ~4,344 ms |
+| merge     |      ~33 ms |
+| quick     |      ~45 ms |
+| counting  |      ~28 ms |
+
+The O(n log n) vs O(n^2) gap is enormous once you get past a few thousand
+elements.
 
 ## Still to come
 
-- timing experiments across all (algorithm x distribution x n) combinations
-- stability analysis (which sorts preserve the order of equal keys?)
-- a custom pivot-selection strategy for quicksort
+- A custom pivot-selection strategy I want to try: median-of-5 sampling.
+- Written-up notes comparing what I actually observed.
